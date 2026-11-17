@@ -235,10 +235,8 @@ later with hipDNN available. Before selecting it, PyTorch asks hipDNN whether an
 engine on the current device serves the configuration (forward, and backward
 when gradients are required), and remembers the answer for each input layout;
 a configuration hipDNN declines falls back to flash or memory-efficient
-attention. On gfx950 and gfx11 it is first in the default backend priority
-order. Set ``TORCH_CUDNN_SDPA_DEPRIORITIZED=1`` to keep it out of the default
-order; it can still be requested explicitly with
-:func:`torch.nn.attention.sdpa_kernel`.
+attention. It is not part of the default backend priority order; request it
+explicitly with :func:`torch.nn.attention.sdpa_kernel`.
 
 
 ```{eval-rst}
