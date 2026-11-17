@@ -1,6 +1,6 @@
 #include <ATen/hipdnn/GraphSupport.h>
 
-#if AT_HIPDNN_ENABLED()
+#if AT_HIPDNN_CUDNN_COMPAT_ENABLED()
 
 #include <c10/hip/HIPFunctions.h>
 #include <c10/util/Exception.h>
@@ -134,4 +134,4 @@ bool check_support(
 
 } // namespace at::native::hipdnn
 
-#endif // AT_HIPDNN_ENABLED()
+#endif // AT_HIPDNN_CUDNN_COMPAT_ENABLED()

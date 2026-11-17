@@ -333,7 +333,7 @@ def evaluate_platform_supports_cudnn_attention():
         # hipDNN decides per configuration, so any arch can serve it. Tests gated on
         # PLATFORM_SUPPORTS_FUSED_ATTENTION expect mem-efficient attention, so archs
         # that AOTriton does not cover are left out.
-        return torch.backends.cuda.is_hipdnn_sdpa_available() and evaluate_platform_supports_efficient_attention()
+        return torch.backends.cuda.is_cudnn_attention_hipdnn_available() and evaluate_platform_supports_efficient_attention()
     return (not TEST_WITH_ROCM) and SM80OrLater and (TEST_CUDNN_VERSION >= 90000)
 
 def evaluate_platform_supports_green_context():

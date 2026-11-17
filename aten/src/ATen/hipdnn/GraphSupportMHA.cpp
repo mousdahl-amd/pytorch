@@ -1,6 +1,6 @@
 #include <ATen/hipdnn/GraphSupport.h>
 
-#if AT_HIPDNN_ENABLED()
+#if AT_HIPDNN_CUDNN_COMPAT_ENABLED()
 
 #include <ATen/ExpandUtils.h>
 #include <c10/core/DispatchKeySet.h>
@@ -244,4 +244,4 @@ bool check_support_mha(
 
 } // namespace at::native::hipdnn
 
-#endif // AT_HIPDNN_ENABLED()
+#endif // AT_HIPDNN_CUDNN_COMPAT_ENABLED()

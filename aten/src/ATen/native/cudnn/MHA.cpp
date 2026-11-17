@@ -9,7 +9,7 @@
 #if defined(__has_include) && __has_include(<cudnn_frontend_version.h>)
 #include <cudnn_frontend_version.h>
 #endif
-#elif AT_HIPDNN_ENABLED()
+#elif AT_HIPDNN_CUDNN_COMPAT_ENABLED()
 #include <ATen/hipdnn/GraphSupport.h>
 #endif
 
@@ -47,10 +47,10 @@ bool has_aligned_varlen_layout(const Tensor& tensor) {
 
 } // namespace at::native
 
-#if (!AT_CUDNN_ENABLED() && !AT_HIPDNN_ENABLED()) ||    \
-    !defined(CUDNN_VERSION) ||                          \
-    (defined(CUDNN_VERSION) && CUDNN_VERSION < 8900) || \
-    !defined(CUDNN_FRONTEND_VERSION) ||                 \
+#if (!AT_CUDNN_ENABLED() && !AT_HIPDNN_CUDNN_COMPAT_ENABLED()) || \
+    !defined(CUDNN_VERSION) ||                                     \
+    (defined(CUDNN_VERSION) && CUDNN_VERSION < 8900) ||            \
+    !defined(CUDNN_FRONTEND_VERSION) ||                            \
     (defined(CUDNN_FRONTEND_VERSION) && CUDNN_FRONTEND_VERSION < 10100)
 namespace at {
 namespace native {
@@ -206,7 +206,7 @@ constexpr uint8_t MAX_MHA_DIM = 4;
 
 // Works around a cuDNN dropout bug on SM 10.0 that wants int64 seed/offset.
 static bool needs_int64_dropout_state() {
-#if AT_HIPDNN_ENABLED()
+#if AT_HIPDNN_CUDNN_COMPAT_ENABLED()
   return false;
 #else
   const auto dprops = at::cuda::getCurrentDeviceProperties();
@@ -218,7 +218,7 @@ static bool needs_int64_dropout_state() {
 // to query (versionRuntimeCuDNN() throws there); its shim's CUDNN_VERSION is
 // the cuDNN feature level it implements.
 static long runtime_cudnn_version() {
-#if AT_HIPDNN_ENABLED()
+#if AT_HIPDNN_CUDNN_COMPAT_ENABLED()
   return CUDNN_VERSION;
 #else
   return at::detail::getCUDAHooks().versionRuntimeCuDNN();
@@ -2347,7 +2347,7 @@ void run_cudnn_SDP_bprop(
   auto err = mha_graph.execute(handle, variant_pack, workspace_ptr.get());
   check_cudnn_sdpa_execution(std::move(err));
 
-#if !AT_HIPDNN_ENABLED()
+#if !AT_HIPDNN_CUDNN_COMPAT_ENABLED()
   // cuDNN before 9.29 can return NaN dQ for fully masked rows on SM100/103
   // with head dimensions of 256. Keep the correction on device and leave
   // gradients of rows that attend to at least one key intact. See #206817.

@@ -2,7 +2,7 @@
 
 #include <ATen/hipdnn/cudnn_compat.h>
 
-#if AT_HIPDNN_ENABLED()
+#if AT_HIPDNN_CUDNN_COMPAT_ENABLED()
 
 #include <ATen/core/Tensor.h>
 #include <c10/util/FunctionRef.h>
@@ -125,4 +125,4 @@ std::unique_ptr<cudnn_frontend::graph::Graph> describe_graph_backward(
 
 } // namespace at::native
 
-#endif // AT_HIPDNN_ENABLED()
+#endif // AT_HIPDNN_CUDNN_COMPAT_ENABLED()
